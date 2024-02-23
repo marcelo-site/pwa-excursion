@@ -1,0 +1,29 @@
+.icons {
+  gap: 0.5rem;
+  margin-top: .5rem;
+}
+
+.icons>div {
+  padding: 0 .5rem;
+  cursor: pointer;
+}
+
+.icons p {
+  text-align: center;
+  font-weight: 500;
+}
+
+.icons div:nth-child(2) svg {
+  height: 2rem;
+  width: 2rem;
+  cursor: default;
+}
+
+.icons svg {
+  height: 3rem;
+  width: 3rem;
+}
+
+.icons .active {
+  color: green;
+}

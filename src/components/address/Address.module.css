@@ -1,0 +1,21 @@
+.address {
+  text-transform: uppercase;
+  font-size: .85em;
+  margin-top: .5rem;
+}
+
+.address>div>div {
+  display: flex;
+  gap: 5px;
+}
+
+.address>div,
+.address>span {
+  line-height: 1.25rem;
+}
+
+@media (max-width: 566px) {
+  .address>div>div {
+    display: block;
+  }
+}

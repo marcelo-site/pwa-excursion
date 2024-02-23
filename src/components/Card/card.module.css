@@ -1,0 +1,33 @@
+.name_excurssion {
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 4px;
+}
+
+.contact a {
+  background-color: #0da546;
+  color: white;
+}
+
+.contact a:hover {
+  background-color: #006c27;
+}
+
+.container h4 {
+  margin-top: .25rem;
+  position: relative;
+  transition: .2s ease-in-out;
+  margin-left: 1.5rem;
+  cursor: pointer;
+}
+
+.inactive::before {
+  content: "▲";
+  position: absolute;
+  left: -1.5rem;
+  transform: rotate(90deg);
+}
+
+.active::before {
+  transform: rotate(180deg) !important;
+}

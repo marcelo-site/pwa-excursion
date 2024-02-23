@@ -1,0 +1,106 @@
+.container {
+  margin: 2rem auto;
+}
+
+.container :last-child {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.flex {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 1rem;
+}
+
+.flex div:nth-child(1) {
+  width: 100%;
+}
+
+/* .grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr 6rem;
+} */
+
+.pass {
+  position: relative;
+}
+
+.pass_eye {
+
+  position: absolute;
+  bottom: 0;
+  right: 5px;
+}
+
+.pass svg {
+  height: 1.5rem;
+  width: 1.5rem;
+}
+
+.iconCheck {
+  display: block;
+  position: relative;
+  padding-left: 35px;
+  cursor: pointer;
+  font-size: 22px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Hide the browser's default checkbox */
+.iconCheck input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.iconCheck svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 25px;
+  width: 25px;
+  background-color: #eee;
+}
+
+.iconCheck input~.checkmark {
+  background-color: #ccc;
+}
+
+.iconCheck input:checked~.checkmark {
+  background-color: #2196F3;
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+.iconCheck input:checked~.checkmark:after {
+  display: block;
+}
+
+.iconCheck .checkmark:after {
+  left: 9px;
+  top: 5px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 3px 3px 0;
+  -webkit-transform: rotate(45deg);
+  -ms-transform: rotate(45deg);
+  transform: rotate(45deg);
+}

@@ -1,0 +1,11 @@
+.container {
+  overflow-x: auto;
+}
+
+.remove {
+  grid-template-columns: 6.5rem 1fr 20px;
+}
+
+.remove :nth-child(3) {
+  top: .5rem
+}

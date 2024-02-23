@@ -1,0 +1,24 @@
+.buttons {
+  display: flex;
+  gap: 0.5rem;
+  transition: .2s ease-in-out;
+}
+
+.active {
+  background-color: black !important;
+}
+
+.buttons button {
+  background-color: #bdbdbd;
+  color: white;
+  padding: .375rem 1rem;
+  border: none;
+  font-size: 1rem;
+  margin-top: 3px;
+  border-radius: 4px;
+}
+
+.buttons {
+  display: flex;
+  gap: 0.5rem;
+}

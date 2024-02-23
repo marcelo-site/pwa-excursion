@@ -1,0 +1,9 @@
+.container input[type='submit'] {
+  width: 120px !important;
+}
+
+.button {
+  background: none;
+  border: none;
+  font-size: 1rem;
+}
