@@ -11,11 +11,14 @@ export const DashBoard = () => {
         </div>
       </main>
       <footer className="flex">
-        Feito por{" "}
-        <Link to="#" target="_blank">
-          Marcelo
-        </Link>{" "}
-        | <span style={{ fontStyle: "italic" }}>copyright &copy;</span> todos os
+        <div>
+          Feito por{" "}
+          <Link to="#" target="_blank">
+            Marcelo
+          </Link>{" "}
+          |{" "}
+        </div>
+        <span style={{ fontStyle: "italic" }}>copyright &copy;</span> todos os
         direitos reservados ao autor.
       </footer>
     </div>

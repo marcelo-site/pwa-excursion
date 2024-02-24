@@ -32,8 +32,6 @@
 }
 
 .container_list {
-  /* background-color: var(--bg-color-card); */
-  /* box-shadow: 0px 0px 8px var(--shadow-color); */
   min-height: 240px;
   border-radius: 5px;
 }

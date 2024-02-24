@@ -1,17 +1,22 @@
 .container {
   width: 100%;
   background-color: var(--soft-bg-color);
-  /* margin-top: -5px; */
 }
 
 .top {
   width: 100%;
-  height: 440px;
+  height: calc(100vh - 7.5rem);
   width: 100vw;
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
   background-attachment: fixed;
+}
+
+@media (max-width: 480px) {
+  .top {
+    height: calc(100vh - 12.5rem);
+  }
 }
 
 .top>div {
@@ -63,9 +68,8 @@
   margin: auto;
   margin-top: -1.5rem;
   max-width: 600px;
-
   font-size: 1.1rem;
-  padding: 0 2%;
+  padding: 0 3%;
 }
 
 .list>h3 {
@@ -100,4 +104,10 @@
 
 .routes div {
   text-transform: uppercase;
+}
+
+.inactive {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: no-drop;
 }

@@ -9,8 +9,6 @@
   .contact {
     flex-direction: column;
     align-items: flex-start;
-    /* jus */
-    /* gap: .25rem; */
   }
 
   .contact>div {

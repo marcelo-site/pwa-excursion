@@ -1,8 +1,6 @@
 import * as yup from "yup";
 
 export const schema = yup.object().shape({
-  // name: yup.string().required("nome é obrigatório!"),
-  // password: yup.string().required("nome é obrigatório!"),
   is_moda_center: yup.boolean().default(true),
   vaga: yup
     .string()

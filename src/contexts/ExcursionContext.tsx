@@ -1,9 +1,10 @@
-"use client";
-
 import { FieldType as ExcursionTypeForm } from "../components/form-excursion/validation";
 import { ExcursionType } from "../type/ExcursionType";
 import { createContext, useEffect, useState } from "react";
 import { RoutesType } from "../type/RoutesType";
+import { ExcursionToData, ExcursionToForm } from "../utils/normalize";
+
+const api = process.env.REACT_APP_API;
 
 interface AuthContextsProps {
   children: React.ReactNode;
@@ -18,6 +19,7 @@ interface DataType {
   excursionData: ExcursionType[] | [];
   handleExcursionData: (data: ExcursionType[] | []) => void;
   getExcursion: () => Promise<void>;
+  registerExcursion: () => Promise<boolean>;
 }
 
 export const ExcursionContext = createContext({} as DataType);
@@ -30,6 +32,32 @@ export function ExcursionProvider({ children }: AuthContextsProps) {
   const handleExcursion = (data: ExcursionTypeForm) => setExcurssion(data);
 
   const handleExcursionData = (data: ExcursionType[]) => setExcursionData(data);
+
+  const registerExcursion = async () => {
+    const local = localStorage.getItem("user");
+    if (local) {
+      const token = JSON.parse(local);
+
+      const data = ExcursionToForm({ ...excursion });
+
+      const res = await fetch(`${api}/register`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token.token}`,
+        },
+        body: JSON.stringify({ ...data, routes }),
+      });
+
+      if (!res) return false;
+
+      const json = await res.json();
+      setExcursionData(json.data);
+
+      return !!json;
+    }
+    return false;
+  };
 
   const getExcursion = async () => {
     if (excursionData.length === 0) {
@@ -68,6 +96,7 @@ export function ExcursionProvider({ children }: AuthContextsProps) {
         excursionData,
         handleExcursionData,
         getExcursion,
+        registerExcursion,
       }}
     >
       {children}

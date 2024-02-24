@@ -1,11 +1,6 @@
 import { ExcursionType } from "../../type/ExcursionType";
-import { getCep } from "../../utils/getcep";
 
 export const opt = [
-  {
-    value: 0,
-    text: "Nenhum Filtro",
-  },
   {
     value: 1,
     text: "Nome da Excurssão",
@@ -39,12 +34,3 @@ export const maxShowData = (
     dataAll: data,
   };
 };
-
-// export const handleCep = async (data: string) => {
-//   // setCep(data);
-//   const n = data.replace(/\D/g, "");
-//   if (n.length >= 8) {
-//     const { uf, localidade } = await getCep(n);
-//     return { state: uf, city: localidade };
-//   }
-// };

@@ -1,30 +1,41 @@
 import styles from "./login.module.css";
 
 import { ChangeEvent, useState, useContext } from "react";
+import { Navigate } from "react-router-dom";
 
 import { ContainerForm } from "../../components/form/ContainerForm";
 import Input from "../../components/form/Input";
 import { AuthContext } from "../../contexts/AuthContexts";
+import { ExcursionContext } from "../../contexts/ExcursionContext";
+import { ExcursionToForm } from "../../utils/normalize";
 
 export default function Login() {
   const [profile, setProfile] = useState({ name: "", password: "" });
   const [signin, setSignin] = useState(true);
-  const { hanldleUser } = useContext(AuthContext);
+  const { hanldleUser, user, autenticated } = useContext(AuthContext);
+  const { handleExcursion, excursionData } = useContext(ExcursionContext);
 
   const handleSubmit = async (e: ChangeEvent<HTMLFormElement>) => {
     e.preventDefault();
     const { name, password } = profile;
     if (!!name && !!password) {
-      const res = await hanldleUser({
+      await hanldleUser({
         pathEnd: signin ? "login" : "register",
         name,
         password,
       });
-      console.log(res);
+
+      if (user) {
+        const profile = excursionData.filter(
+          (excursion) => excursion.name === user.name
+        );
+        handleExcursion(ExcursionToForm(profile[0]));
+      }
     } else {
     }
   };
-  return (
+
+  return !autenticated ? (
     <div className={styles.container}>
       <ContainerForm
         handleSubmit={handleSubmit}
@@ -63,5 +74,7 @@ export default function Login() {
         </div>
       </ContainerForm>
     </div>
+  ) : (
+    <Navigate to="/" replace={true} />
   );
 }

@@ -1,11 +1,9 @@
-"use client";
-
 import styles from "./FormRoutes.module.css";
 
 import { useState, useContext, useEffect } from "react";
+
 import { CityTypeOption, handleCitys } from "../../../utils/handleCitys";
 import { ExcursionContext } from "../../../contexts/ExcursionContext";
-
 import Select from "../Select";
 import { statesSigla } from "../../../utils/constants";
 import Input from "../Input";
@@ -39,12 +37,7 @@ export function FormRoutes() {
         if (test) setOpen(false);
       }
 
-      if (route.city.length === 4) {
-        setOpen(true);
-      }
-      // if (!open) {
-      //   setOpen(true);
-      // }
+      if (route.city.length === 4) setOpen(true);
     }
   }, [route.city]);
 
@@ -59,8 +52,6 @@ export function FormRoutes() {
       // }));
     }
   }
-
-  console.log(filter);
 
   return (
     <div className={styles.container}>
@@ -87,26 +78,12 @@ export function FormRoutes() {
               name=""
               label="Cidade"
             />
-            {/* <label htmlFor="">Cidade</label>
-            <input
-              type="text"
-              id=""
-              placeholder="Escolha uma cidade após UF"
-              readOnly={route.state === "" ? true : false}
-              onChange={(e) =>
-                setRoute((prev) => ({ ...prev, city: e.target.value }))
-              }
-            /> */}
+
             {open && filter.length > 0 && (
               <div className={styles.containerList}>
-                {/* <div>Cidadde Boa</div>
-                <div>Cidadde Boa</div>
-                <div>Cidadde Boa</div>
-                <div>Cidadde Boa</div>
-                <div>Cidadde Boa</div>
-                <div>Cidadde Boa</div> */}
                 {filter.map((el) => (
                   <div
+                    key={el.text + "city"}
                     onClick={() => {
                       setRoute((prev) => ({ ...prev, city: el.value }));
                       setOpen(false);
@@ -119,18 +96,6 @@ export function FormRoutes() {
             )}
           </div>
         </div>
-        {/* <Select
-          options={optCityRoutes}
-          name="rota-state"
-          label="Cidade"
-          value={route?.city}
-          textSelect={
-            !optCityRoutes.length ? "Escolha uma cidade após UF" : undefined
-          }
-          handleChange={(e) =>
-            setRoute((prev) => ({ ...prev, city: e.target.value }))
-          }
-        /> */}
 
         <div className={`${styles.button} button`} onClick={handleRoute}>
           +

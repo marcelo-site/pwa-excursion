@@ -1,16 +1,47 @@
 .container {
   width: 100vw;
   position: fixed;
-  top: 0;
   background-color: white;
   box-shadow: 0px 0px 8px var(--shadow-color);
   z-index: 100000000;
+  padding-left: .5rem;
+  padding-right: .5rem;
+}
+
+.top {
+  display: none;
+  padding: .5rem;
+}
+
+@media (max-width: 480px) {
+  .container {
+    bottom: 0;
+  }
+
+  .container ul {
+    width: 100%;
+  }
+
+  .top {
+    display: flex;
+    position: absolute;
+    top: 0;
+    background-color: var(--bg-color);
+    box-shadow: 0 0 8px var(--shadow-color);
+    width: 100vw;
+    height: 2rem;
+  }
+}
+
+@media (min-width: 481px) {
+  .container {
+    top: 0;
+  }
 }
 
 .container ul li {
   list-style: none;
   width: 6rem;
-  padding: 5px 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -18,17 +49,22 @@
 
 .container ul li a,
 .container .logout button {
-  padding: .5rem;
+  padding: .375rem .5rem;
   text-decoration: none;
   font-size: 1rem;
   border: none;
   background-color: transparent;
+  flex-direction: column;
+}
+
+.container ul li a svg,
+.container .logout button svg {
+  font-size: 1.25rem;
 }
 
 .active {
   background-color: #00000025;
   position: relative;
-  /* font-weight: 500; */
 }
 
 .active::after {

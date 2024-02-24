@@ -1,5 +1,3 @@
-"use client";
-
 import { useForm, SubmitHandler } from "react-hook-form";
 import { schema, FieldType } from "./validation";
 import { FaWhatsapp } from "react-icons/fa";
@@ -11,11 +9,17 @@ import styles from "./FormExcursion.module.css";
 import { ExcursionContext } from "../../contexts/ExcursionContext";
 
 interface FormEcursionProps {
-  handleEstep: (n: number) => void;
+  handleEstep?: (n: number) => void;
+  textBtn: string;
+  data?: FieldType | undefined;
 }
 
-export function FormExcursion({ handleEstep }: FormEcursionProps) {
-  const { excursion, handleExcursion } = useContext(ExcursionContext);
+export function FormExcursion({
+  handleEstep,
+  textBtn,
+  data,
+}: FormEcursionProps) {
+  const { handleExcursion } = useContext(ExcursionContext);
 
   const {
     watch,
@@ -24,7 +28,7 @@ export function FormExcursion({ handleEstep }: FormEcursionProps) {
     formState: { errors },
   } = useForm<FieldType>({
     resolver: yupResolver(schema),
-    defaultValues: excursion,
+    defaultValues: data,
   });
 
   const isModaCenter = watch("is_moda_center", true);
@@ -40,7 +44,7 @@ export function FormExcursion({ handleEstep }: FormEcursionProps) {
       }
     });
     handleExcursion(value as unknown as FieldType);
-    handleEstep(2);
+    if (handleEstep) handleEstep(2);
   };
   return (
     <form className={styles.container} onSubmit={handleSubmit(onSubmit)}>
@@ -136,7 +140,7 @@ export function FormExcursion({ handleEstep }: FormEcursionProps) {
         </div>
       </div>
       <div>
-        <input type="submit" className="button" value={"Próximo"} />
+        <input type="submit" className="button" value={textBtn} />
       </div>
     </form>
   );

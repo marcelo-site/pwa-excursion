@@ -1,3 +1,5 @@
+import { ExcursionType } from "../../type/ExcursionType";
+
 export const optSetor = [
   {
     value: "Frontal do Setor Azul",

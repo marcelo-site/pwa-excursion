@@ -1,25 +1,20 @@
 import styles from "./home.module.css";
-import banner from "../../trucck.jpg";
+import truck from "../../truck.png";
+import truckSmall from "../../trucksmall.png";
 
 import { useContext, useEffect, useState } from "react";
-import { FaBusAlt } from "react-icons/fa";
-import { getCep } from "../../utils/getcep";
+import { ExcursionContext } from "../../contexts/ExcursionContext";
 
 import Select from "../../components/form/Select";
 import Input from "../../components/form/Input";
 import Information from "../../components/info/Information";
-import { ListRoutes } from "../../components/render-list-routes/ListRoutes";
-import Address from "../../components/address/Address";
-import Contact from "../../components/contact/Contact";
+import { Card } from "../../components/Card";
 
 import { maxShowData, opt } from "./constants";
 import { statesSigla } from "../../utils/constants";
 import { handleCitys } from "../../utils/handleCitys";
-
 import { ExcursionType } from "../../type/ExcursionType";
-
-import { ExcursionContext } from "../../contexts/ExcursionContext";
-import { Card } from "../../components/Card";
+import { getCep } from "../../utils/getcep";
 
 interface ShowDataType {
   dataMax: ExcursionType[] | [];
@@ -42,12 +37,13 @@ export default function Home() {
   const [showData, setShowData] = useState<ShowDataType>(showDataInit);
 
   const limitPerPage = 2;
+  const banner = window.innerWidth > 480 ? truck : truckSmall;
 
   const { excursionData, getExcursion } = useContext(ExcursionContext);
 
-  const showInfo = (msg: string, show = true) => {
-    setInfo((prev) => ({ ...prev, msg: msg, show: show }));
-  };
+  // const showInfo = (msg: string, show = true) => {
+  //   setInfo((prev) => ({ ...prev, msg: msg, show: show }));
+  // };
 
   useEffect(() => {
     if (search.length > 2) {
@@ -59,16 +55,16 @@ export default function Home() {
         });
 
         if (match.length === 0) {
-          setShowData(showDataInit);
+          setShowData(() => showDataInit);
           return;
         }
-        setShowData(maxShowData(match, page, limitPerPage));
+        setShowData(() => maxShowData(match, page, limitPerPage));
       }, 500);
       return () => clearTimeout(timer);
     } else if (search.length === 0) {
-      setShowData(maxShowData(excursionData, page, limitPerPage));
+      setShowData(() => maxShowData(excursionData, page, limitPerPage));
     }
-  }, [search]);
+  }, [search, excursionData, page]);
 
   const handleCep = async (data: string) => {
     setCep(data);
@@ -83,28 +79,25 @@ export default function Home() {
     (async () => {
       const { state, city } = route;
       if (state !== "" && city !== "") {
-        const match = excursionData.filter((el) => {
-          const match = el.routes.filter((item) => {
+        const match = excursionData.filter((excursion) => {
+          const match = excursion.routes.filter((item) => {
             const matchCity =
               item.city.toLocaleLowerCase() === city.toLocaleLowerCase();
+
             const matchState =
               item.state.toLocaleLowerCase() === state.toLocaleLowerCase();
 
-            if (matchCity && matchState) {
-              return el;
-            }
+            if (matchCity && matchState) return true;
           });
 
-          if (match && match.length) {
-            return el;
-          }
+          if (match && match.length) return excursion;
         });
 
         if (match.length === 0) {
-          setShowData(showDataInit);
+          setShowData(() => showDataInit);
           return;
         }
-        setShowData(maxShowData(match, page, limitPerPage));
+        setShowData(() => maxShowData(match, page, limitPerPage));
       }
     })();
   }, [route]);
@@ -119,13 +112,10 @@ export default function Home() {
     if (!excursionData || !excursionData.length) {
       (async () => await getExcursion())();
     }
-  }, []);
-
-  useEffect(() => {
     if (showData.dataAll.length > 0) {
-      setShowData(maxShowData(showData.dataAll, page, limitPerPage));
+      setShowData(() => maxShowData(showData.dataAll, page, limitPerPage));
     } else {
-      setShowData(maxShowData(excursionData, page, limitPerPage));
+      setShowData(() => maxShowData(excursionData, page, limitPerPage));
     }
   }, [page, excursionData]);
 
@@ -150,9 +140,9 @@ export default function Home() {
           className={styles.top}
           style={{ backgroundImage: `url(${banner})` }}
         >
-          <div className={`flex`}>
+          <div className="flex">
             <h2>
-              Excurssões <br /> Santa Cruz do Capibaribe
+              Excursões/Transportadora <br /> Santa Cruz do Capibaribe
             </h2>
 
             <div className={styles.search}>
@@ -215,11 +205,9 @@ export default function Home() {
       </div>
       <div className={`${styles.list} interface flex-column`}>
         {showData.dataAll.length > 0 ? (
-          <>
-            {showData.dataMax.map((item, i) => (
-              <Card data={item} index={i} key={item._id} />
-            ))}
-          </>
+          showData.dataMax.map((item, i) => (
+            <Card data={item} index={i} key={item._id} />
+          ))
         ) : (
           <div style={{ fontWeight: 500 }}>
             Sem resultados para essa pesquisa.
@@ -228,15 +216,17 @@ export default function Home() {
       </div>
       <hr />
       <div className="flex">
-        {showData.dataMax.length < showData.dataAll.length && (
-          <button
-            className="button"
-            type="button"
-            onClick={() => setPage((prev) => prev + 1)}
-          >
-            Ver Mais
-          </button>
-        )}
+        <button
+          className={`${
+            showData.dataMax.length < showData.dataAll.length
+              ? ""
+              : styles.inactive
+          } button`}
+          type="button"
+          onClick={() => setPage((prev) => prev + 1)}
+        >
+          Ver Mais
+        </button>
       </div>
     </div>
   );

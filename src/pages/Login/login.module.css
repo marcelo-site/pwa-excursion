@@ -1,3 +1,7 @@
+.container {
+  margin: 0 1rem;
+}
+
 .container input[type='submit'] {
   width: 120px !important;
 }

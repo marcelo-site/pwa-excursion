@@ -11,14 +11,17 @@ import { AuthContext } from "../../contexts/AuthContexts";
 import { Link } from "react-router-dom";
 
 export function RegisterExcursion() {
-  const { routes, removeRoute } = useContext(ExcursionContext);
+  const { routes, removeRoute, registerExcursion } =
+    useContext(ExcursionContext);
   const { autenticated } = useContext(AuthContext);
   const [step, setStep] = useState(1);
   const [info, setInfo] = useState({ show: false, msg: "", danger: true });
 
-  const handleInfo = (msg: string) => {
-    setInfo((prev) => ({ ...prev, show: true, msg }));
-  };
+  // const handleInfo = (msg: string) => {
+  //   setInfo((prev) => ({ ...prev, show: true, msg }));
+  // };
+
+  const register = () => registerExcursion();
 
   return (
     <div className={`${styles.container} flex`}>
@@ -39,9 +42,8 @@ export function RegisterExcursion() {
           )}
           <IconsTwo step={step} handleStep={(n) => setStep(n)} />
           <div>
-            {/* {step === 1 ? ( */}
             {step === 1 ? (
-              <FormExcursion handleEstep={setStep} />
+              <FormExcursion handleEstep={setStep} textBtn="Proximo" />
             ) : (
               <>
                 <FormRoutes />
@@ -72,15 +74,17 @@ export function RegisterExcursion() {
                 >
                   &lt; Voltar
                 </button>
-                <input className="button" type="submit" value="Cadastrar" />
+                <button className="button" onClick={register} type="button">
+                  Cadastrar
+                </button>
               </div>
             )}
           </div>
         </div>
       ) : (
         <div>
-          Antes de Cadastrar uma excursão/transportadora{" "}
-          <Link to="/login">Cadastre um usuário aqui</Link>
+          Antes de cadastrar uma excursão/transportadora{" "}
+          <Link to="/login">Entre com uma conta aqui.</Link>
         </div>
       )}
     </div>

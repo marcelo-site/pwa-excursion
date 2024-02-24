@@ -1,0 +1,41 @@
+.container {
+  width: 97.5%;
+  max-width: 640px;
+  margin: auto;
+  margin-top: 1.5rem
+}
+
+.container>div:last-child {
+  margin-top: 0;
+  border-top-left-radius: 0;
+  position: relative;
+  z-index: 1;
+  min-height: 440px;
+}
+
+.tab {
+  display: flex;
+  gap: 4px;
+}
+
+.tab button {
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 6rem;
+  height: 2.5rem;
+  background-color: #ccc;
+  font-weight: 600;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  margin-bottom: -5px;
+  /* z-index: -1; */
+  position: relative;
+  cursor: pointer;
+}
+
+.tab .active {
+  background-color: white;
+  z-index: 10;
+}

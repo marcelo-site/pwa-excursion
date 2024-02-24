@@ -1,6 +1,6 @@
 .container {
   position: relative;
-  margin: 1rem 0
+  margin-bottom: 1rem;
 }
 
 .dropDow {
@@ -41,10 +41,6 @@
   gap: 1rem;
   grid-template-columns: 4.5rem 1fr 2.5rem;
 }
-
-/* .routes input {
-  width: auto !important;
-} */
 
 .routes>div:nth-child(2) {
   display: flex;
