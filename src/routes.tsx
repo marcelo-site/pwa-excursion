@@ -3,7 +3,7 @@ import { DashBoard } from "./pages/DashBoard";
 import HomePage from "./pages/Home";
 import { RegisterExcursion } from "./pages/Register";
 import Login from "./pages/Login";
-import { Edit } from "./pages/Edit";
+import { Edit } from "./pages/Profile";
 
 export const AppRoutes = () => {
   return (

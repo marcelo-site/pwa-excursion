@@ -1,3 +1,32 @@
+.container {
+  animation: apprear 1ms ease-in-out forwards;
+  animation-timeline: view();
+  animation-range: cover 0 15%;
+}
+
+@media (max-width: 480px) {
+  .container {
+    animation-range: cover 0 20%;
+  }
+}
+
+@keyframes apprear {
+  /* 0% {
+    opacity: 1;
+    translate: 0 0;
+  } */
+
+  0% {
+    opacity: 0;
+    translate: -100vw;
+  }
+
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
 .name_excurssion {
   text-transform: uppercase;
   border-bottom: 1px solid var(--border-color);

@@ -2,7 +2,7 @@ import styles from "./home.module.css";
 import truck from "../../truck.png";
 import truckSmall from "../../trucksmall.png";
 
-import { useContext, useEffect, useState } from "react";
+import { useCallback, useContext, useEffect, useState } from "react";
 import { ExcursionContext } from "../../contexts/ExcursionContext";
 
 import Select from "../../components/form/Select";
@@ -10,21 +10,17 @@ import Input from "../../components/form/Input";
 import Information from "../../components/info/Information";
 import { Card } from "../../components/Card";
 
-import { maxShowData, opt } from "./constants";
+import { maxShowData, opt, showDataInit } from "./constants";
 import { statesSigla } from "../../utils/constants";
 import { handleCitys } from "../../utils/handleCitys";
 import { ExcursionType } from "../../type/ExcursionType";
 import { getCep } from "../../utils/getcep";
+import { Combobox } from "../../components/form/ComboBox";
 
 interface ShowDataType {
   dataMax: ExcursionType[] | [];
   dataAll: ExcursionType[] | [];
 }
-
-const showDataInit = {
-  dataMax: [],
-  dataAll: [],
-};
 
 export default function Home() {
   const [mode, setMode] = useState(1);
@@ -45,6 +41,29 @@ export default function Home() {
   //   setInfo((prev) => ({ ...prev, msg: msg, show: show }));
   // };
 
+  const filter = useCallback(
+    (city: string, state: string) => {
+      return excursionData.filter((excursion) => {
+        const match = excursion.routes.filter((item) => {
+          const matchCity =
+            item.city.toLocaleLowerCase() === city.toLocaleLowerCase();
+
+          const matchState =
+            item.state.toLocaleLowerCase() === state.toLocaleLowerCase();
+
+          if (matchCity && matchState) return true;
+          return undefined;
+        });
+
+        if (match && match.length) return excursion;
+        return undefined;
+      });
+
+      // return match
+    },
+    [excursionData]
+  );
+
   useEffect(() => {
     if (search.length > 2) {
       const timer = setTimeout(async () => {
@@ -59,6 +78,7 @@ export default function Home() {
           return;
         }
         setShowData(() => maxShowData(match, page, limitPerPage));
+        return;
       }, 500);
       return () => clearTimeout(timer);
     } else if (search.length === 0) {
@@ -88,9 +108,11 @@ export default function Home() {
               item.state.toLocaleLowerCase() === state.toLocaleLowerCase();
 
             if (matchCity && matchState) return true;
+            return undefined;
           });
 
           if (match && match.length) return excursion;
+          return undefined;
         });
 
         if (match.length === 0) {
@@ -98,9 +120,10 @@ export default function Home() {
           return;
         }
         setShowData(() => maxShowData(match, page, limitPerPage));
+        return;
       }
     })();
-  }, [route]);
+  }, [route, excursionData, page, filter]);
 
   async function handleOptCitysRoutes(uf: string) {
     setRoute(() => ({ city: "", state: uf }));
@@ -117,7 +140,7 @@ export default function Home() {
     } else {
       setShowData(() => maxShowData(excursionData, page, limitPerPage));
     }
-  }, [page, excursionData]);
+  }, [page, excursionData, getExcursion]);
 
   useEffect(() => {
     setSearch(() => "");
@@ -141,8 +164,9 @@ export default function Home() {
           style={{ backgroundImage: `url(${banner})` }}
         >
           <div className="flex">
-            <h2>
-              Excursões/Transportadora <br /> Santa Cruz do Capibaribe
+            <h2 className={styles.animate}>
+              <span className={styles.wrapper}>Excursões/Transportadora</span>
+              <span className={styles.wrapper}>Santa Cruz do Capibaribe</span>
             </h2>
 
             <div className={styles.search}>
@@ -182,18 +206,13 @@ export default function Home() {
                           handleOptCitysRoutes(e.target.value)
                         }
                       />
-                      <Select
-                        options={optCity}
-                        name="city"
-                        label="Cidade"
-                        value={route.city}
-                        textSelect="Selecione uma cidade após o UF"
-                        handleChange={(e) =>
-                          setRoute((prev) => ({
-                            ...prev,
-                            city: e.target.value,
-                          }))
+                      <Combobox
+                        handleValue={(data) =>
+                          setRoute((prev) => ({ ...prev, city: data }))
                         }
+                        value={optCity}
+                        input=""
+                        label="Cidade"
                       />
                     </div>
                   )}

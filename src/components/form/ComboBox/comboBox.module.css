@@ -1,0 +1,36 @@
+.container {
+  position: relative;
+  color: var(--text-color);
+}
+
+.containerList {
+  position: absolute;
+  top: 3.75rem;
+  background: white;
+  padding: .25rem .125rem;
+  box-shadow: 0 0 8px var(--sh-color);
+  /* font-size: 1.125rem; */
+  z-index: 999999999999;
+  min-width: 240px;
+  border: 1px solid var(--border-color);
+}
+
+.containerList>div {
+  padding: 3px;
+  cursor: pointer;
+  max-height: 240px;
+  overflow-x: auto;
+}
+
+.containerList>div>div {
+  margin: 2px 0px;
+  padding: 2px;
+}
+
+.containerList>div>div:nth-child(odd) {
+  background-color: #eee;
+}
+
+.containerList>div>div:hover {
+  background-color: #ccc;
+}

@@ -27,10 +27,16 @@ export const maxShowData = (
 ) => {
   const value = data.filter((el, i) => {
     if (i < limitPerPage * page) return el;
+    return;
   });
 
   return {
     dataMax: value,
     dataAll: data,
   };
+};
+
+export const showDataInit = {
+  dataMax: [],
+  dataAll: [],
 };
