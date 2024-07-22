@@ -42,6 +42,8 @@ export function FormExcursion({
       if (item[1] !== "") {
         value[item[0]] = item[1];
       }
+      // eslint-disable-next-line array-callback-return
+      return
     });
     handleExcursion(value as unknown as FieldType);
     if (handleEstep) handleEstep(2);

@@ -37,7 +37,7 @@ export const Combobox = ({
 
       if (inputvalue.length === 4) setOpen(true);
     }
-  }, [inputvalue]);
+  }, [filter, inputvalue, value]);
 
   return (
     <div className={styles.container}>

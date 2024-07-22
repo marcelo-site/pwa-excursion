@@ -1,6 +1,6 @@
 import styles from "./FormRoutes.module.css";
 
-import { useState, useContext, useEffect } from "react";
+import { useState, useContext } from "react";
 
 import { CityTypeOption, handleCitys } from "../../../utils/handleCitys";
 import { ExcursionContext } from "../../../contexts/ExcursionContext";

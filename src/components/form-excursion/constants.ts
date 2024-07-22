@@ -1,4 +1,4 @@
-import { ExcursionType } from "../../type/ExcursionType";
+// import { ExcursionType } from "../../type/ExcursionType";
 
 export const optSetor = [
   {

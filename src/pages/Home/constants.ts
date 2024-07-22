@@ -26,8 +26,8 @@ export const maxShowData = (
   limitPerPage: number
 ) => {
   const value = data.filter((el, i) => {
-    if (i < limitPerPage * page) return el;
-    return;
+    if (i < limitPerPage * page) return true;
+    return false;
   });
 
   return {
