@@ -2,7 +2,7 @@
 }
 
 .container.animate {
-  animation: apprear 10s ease-in-out forwards;
+  animation: apprear 0.5s ease-in-out forwards;
   animation-timeline: view();
   animation-range: cover 0 25%;
 }
