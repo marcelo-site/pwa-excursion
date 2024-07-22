@@ -222,7 +222,9 @@ export default function Home() {
       </div>
       <div className={`${styles.list} interface flex-column`}>
         {showData.dataAll.length > 0 ? (
-          showData.dataMax.map((item, i) => <Card data={item} index={i} key={item.name} />
+          showData.dataMax.map((item, i) => <div className={styles.animate} key={i + "card"}>
+            <Card data={item} index={i} key={item.name} />
+          </div>
           )
         ) : (
           <div style={{ fontWeight: 500 }}>

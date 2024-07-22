@@ -1,17 +1,17 @@
 .container {
 }
 
-.container.animate {
+/* .container.animate {
   animation: apprear 0.5s ease-in-out forwards;
   animation-timeline: view();
   animation-range: cover 0 25%;
-}
+} */
 
-@media (max-width: 480px) {
+/* @media (max-width: 480px) {
   .container {
     animation-range: cover 0 25%;
   }
-}
+} */
 
 @keyframes apprear {
   /* 0% {
