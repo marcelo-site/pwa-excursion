@@ -1,17 +1,17 @@
 import styles from "./editroutes.module.css";
 
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { FormRoutes } from "../../components/form/form-routes/FormRoutes";
 import { ListRoutes } from "../../components/render-list-routes/ListRoutes";
-import { ExcursionContext } from "../../contexts/ExcursionContext";
 import { RoutesType } from "../../type/RoutesType";
+import { useExcursion } from "../../hooks/useExcursion";
 
 const user = {
   name: "Francisco",
 };
 
 export const EditRoutesPage = () => {
-  const { routes, excursionData, getExcursion } = useContext(ExcursionContext);
+  const { routes, excursionData } = useExcursion();
   const [routesProfile, setRoutesProfile] = useState<RoutesType[] | null>(null);
 
   const removeRoute = (index: number) => {
@@ -24,14 +24,13 @@ export const EditRoutesPage = () => {
 
   useEffect(() => {
     if (excursionData.length === 0) {
-      (async () => await getExcursion())();
-    }
-    const filter = excursionData.filter((item) => {
-      return item.name.toLowerCase() === user.name.toLowerCase();
-    });
+      const filter = excursionData.filter((item) => {
+        return item.name.toLowerCase() === user.name.toLowerCase();
+      });
 
-    if (filter.length > 0) {
-      setRoutesProfile(() => filter[0].routes);
+      if (filter.length > 0) {
+        setRoutesProfile(() => filter[0].routes);
+      }
     }
   }, [excursionData]);
 
@@ -39,7 +38,7 @@ export const EditRoutesPage = () => {
     if (routesProfile !== null) {
       setRoutesProfile(() => [...routesProfile, routes[routes.length - 1]]);
     }
-  }, [routes]);
+  }, [routes, routesProfile]);
 
   return (
     <div className="form_control">

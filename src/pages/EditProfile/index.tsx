@@ -1,25 +1,19 @@
 import { useContext, useEffect, useState } from "react";
 
 import { FormExcursion } from "../../components/form-excursion/FormExcursion";
-import { ExcursionContext } from "../../contexts/ExcursionContext";
 import { AuthContext } from "../../contexts/AuthContexts";
 import { FieldType } from "../../components/form-excursion/validation";
 import { ExcursionToForm } from "../../utils/normalize";
+import { useExcursion } from "../../hooks/useExcursion";
 
 const api = process.env.REACT_APP_API;
 
 export const EditProfile = () => {
-  const { excursion, handleExcursion, excursionData, getExcursion } =
-    useContext(ExcursionContext);
+  const { excursion, handleExcursion, excursionData } =
+    useExcursion();
   const { user } = useContext(AuthContext);
 
   const [defaultValue, setDefaultValue] = useState<FieldType | undefined>();
-
-  useEffect(() => {
-    if (excursionData.length === 0) {
-      (async () => await getExcursion())();
-    }
-  }, []);
 
   useEffect(() => {
     if (excursionData.length > 0) {
@@ -28,7 +22,7 @@ export const EditProfile = () => {
         setDefaultValue(() => ExcursionToForm(data));
       }
     }
-  }, [excursionData]);
+  }, [excursionData, user?.name]);
 
   useEffect(() => {
     if (Object.entries(excursion).length > 0 && user) {
@@ -49,7 +43,7 @@ export const EditProfile = () => {
         if (json) handleExcursion(json.data);
       })();
     }
-  }, [excursion]);
+  }, [excursion, handleExcursion, user]);
 
   return (
     <div className="form_control">

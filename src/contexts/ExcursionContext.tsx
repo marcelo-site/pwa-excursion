@@ -2,7 +2,12 @@ import { FieldType as ExcursionTypeForm } from "../components/form-excursion/val
 import { ExcursionType } from "../type/ExcursionType";
 import { createContext, useEffect, useState } from "react";
 import { RoutesType } from "../type/RoutesType";
-import { ExcursionToData, ExcursionToForm } from "../utils/normalize";
+import {
+  //  ExcursionToData,
+  ExcursionToForm
+} from "../utils/normalize";
+
+import excurssoes from "./exc-1.json"
 
 const api = process.env.REACT_APP_API;
 
@@ -18,7 +23,6 @@ interface DataType {
   removeRoute: (index: number) => void;
   excursionData: ExcursionType[] | [];
   handleExcursionData: (data: ExcursionType[] | []) => void;
-  getExcursion: () => Promise<void>;
   registerExcursion: () => Promise<boolean>;
 }
 
@@ -59,21 +63,26 @@ export function ExcursionProvider({ children }: AuthContextsProps) {
     return false;
   };
 
-  const getExcursion = async () => {
-    if (excursionData.length === 0) {
-      try {
-        const res = await fetch(`${process.env.REACT_APP_API}`);
-        if (!res) return;
-        const json = await res.json();
+  useEffect(() => {
+    (async () => {
+      if (excursionData.length === 0) {
+        // try {
+        //   const res = await fetch(`${process.env.REACT_APP_API}`);
+        //   if (!res) return;
+        //   const json = await res.json();
 
-        if (!json.data) return;
+        //   if (!json.data) return;
 
-        setExcursionData(json.data);
-      } catch (error) {
-        console.log(error);
+        //   setExcursionData(json.data);
+        // } catch (error) {
+        //   console.log(error);
+        // }
+
+        await new Promise(resolove => setTimeout(() => resolove(true), 2000))
+        setExcursionData(excurssoes.excurssoes)
       }
-    }
-  };
+    })()
+  }, [excursionData.length])
 
   const handleRoutes = (data: RoutesType) => {
     setRoutes((prev) => [...prev, data]);
@@ -95,7 +104,6 @@ export function ExcursionProvider({ children }: AuthContextsProps) {
         removeRoute,
         excursionData,
         handleExcursionData,
-        getExcursion,
         registerExcursion,
       }}
     >

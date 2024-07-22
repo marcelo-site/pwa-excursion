@@ -13,7 +13,9 @@ interface CardProps {
 
 export const Card = ({ data, index }: CardProps) => {
   return (
-    <div className={`${styles.container} animateCard`}>
+    <div
+      className={`${styles.container} ${index !== 0 ? styles.animate : ""} "animateCard"`}
+    >
       <h3 className={styles.name_excurssion}>
         {data.name} <FaBusAlt />
       </h3>

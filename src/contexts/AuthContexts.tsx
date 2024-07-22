@@ -1,7 +1,10 @@
-import { getToken, siginRequest } from "../utils/auth";
+import {
+  // getToken,
+  siginRequest
+} from "../utils/auth";
 import { createContext, useEffect, useState } from "react";
 
-import { ExcursionType } from "../type/ExcursionType";
+// import { ExcursionType } from "../type/ExcursionType";
 
 interface AuthContextsProps {
   children: React.ReactNode;
@@ -35,18 +38,20 @@ export function AuthProvider({ children }: AuthContextsProps) {
 
   const [autenticated, setAutenticated] = useState(!!local);
   const [user, setUser] = useState<UserType | null>(userLocal);
-  const [excursionProfile, setExcProfile] = useState<ExcursionType | null>(
-    null
-  );
+  // const [
+  //   // excursionProfile,
+  //   setExcProfile] = useState<ExcursionType | null>(
+  //   null
+  // );
 
-  const handleExcProfile = (data: ExcursionType) => setExcProfile(data);
+  // const handleExcProfile = (data: ExcursionType) => setExcProfile(data);
 
   useEffect(() => {
     if (local) {
       setUser(JSON.parse(local));
       setAutenticated(true);
     }
-  }, []);
+  }, [local]);
 
   const handleAutenticated = (data: boolean) => {
     setAutenticated(data);

@@ -2,8 +2,7 @@ import styles from "./home.module.css";
 import truck from "../../truck.png";
 import truckSmall from "../../trucksmall.png";
 
-import { useCallback, useContext, useEffect, useState } from "react";
-import { ExcursionContext } from "../../contexts/ExcursionContext";
+import { useCallback, useEffect, useState } from "react";
 
 import Select from "../../components/form/Select";
 import Input from "../../components/form/Input";
@@ -16,6 +15,7 @@ import { handleCitys } from "../../utils/handleCitys";
 import { ExcursionType } from "../../type/ExcursionType";
 import { getCep } from "../../utils/getcep";
 import { Combobox } from "../../components/form/ComboBox";
+import { useExcursion } from "../../hooks/useExcursion";
 
 interface ShowDataType {
   dataMax: ExcursionType[] | [];
@@ -32,10 +32,10 @@ export default function Home() {
   const [info, setInfo] = useState({ show: false, msg: "", danger: true });
   const [showData, setShowData] = useState<ShowDataType>(showDataInit);
 
-  const limitPerPage = 2;
+  const limitPerPage = 10;
   const banner = window.innerWidth > 480 ? truck : truckSmall;
 
-  const { excursionData, getExcursion } = useContext(ExcursionContext);
+  const { excursionData } = useExcursion();
 
   // const showInfo = (msg: string, show = true) => {
   //   setInfo((prev) => ({ ...prev, msg: msg, show: show }));
@@ -132,15 +132,13 @@ export default function Home() {
   }
 
   useEffect(() => {
-    if (!excursionData || !excursionData.length) {
-      (async () => await getExcursion())();
-    }
-    if (showData.dataAll.length > 0) {
-      setShowData(() => maxShowData(showData.dataAll, page, limitPerPage));
-    } else {
-      setShowData(() => maxShowData(excursionData, page, limitPerPage));
-    }
-  }, [page, excursionData, getExcursion]);
+    if (!excursionData || !excursionData.length)
+      if (showData.dataAll.length > 0) {
+        setShowData(() => maxShowData(showData.dataAll, page, limitPerPage));
+      } else {
+        setShowData(() => maxShowData(excursionData, page, limitPerPage));
+      }
+  }, [page, excursionData, showData.dataAll]);
 
   useEffect(() => {
     setSearch(() => "");
@@ -224,9 +222,8 @@ export default function Home() {
       </div>
       <div className={`${styles.list} interface flex-column`}>
         {showData.dataAll.length > 0 ? (
-          showData.dataMax.map((item, i) => (
-            <Card data={item} index={i} key={item._id} />
-          ))
+          showData.dataMax.map((item, i) => <Card data={item} index={i} key={item.name} />
+          )
         ) : (
           <div style={{ fontWeight: 500 }}>
             Sem resultados para essa pesquisa.
@@ -236,11 +233,10 @@ export default function Home() {
       <hr />
       <div className="flex">
         <button
-          className={`${
-            showData.dataMax.length < showData.dataAll.length
-              ? ""
-              : styles.inactive
-          } button`}
+          className={`${showData.dataMax.length < showData.dataAll.length
+            ? ""
+            : styles.inactive
+            } button`}
           type="button"
           onClick={() => setPage((prev) => prev + 1)}
         >
